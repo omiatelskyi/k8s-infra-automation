@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reliability-api
+  labels: {app: reliability-api}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: reliability-api}}
+  template:
+    metadata: {labels: {app: reliability-api}}
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/omiatelskyi/reliability-api:1.0.0
+          ports: [{containerPort: 8080}]
+          resources:
+            requests: {cpu: "100m", memory: "128Mi"}
+            limits: {cpu: "500m", memory: "512Mi"}
+          livenessProbe: {httpGet: {path: /health, port: 8080}, initialDelaySeconds: 10}
+          readinessProbe: {httpGet: {path: /ready, port: 8080}, initialDelaySeconds: 5}
+          envFrom: [{configMapRef: {name: reliability-api-config}}]

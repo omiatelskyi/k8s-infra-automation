@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reliability-api-config
+  labels: {app: reliability-api}
+data:
+  LOG_LEVEL: "info"
+  CHECK_INTERVAL_SECONDS: "30"
+  ALERT_UPTIME_MIN: "99.0"
